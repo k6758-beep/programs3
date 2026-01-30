@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未來城市的學科交織 | 正修科技大學 115學年度招生</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 視覺藝術師配色：深邃星空漸層 */
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --secondary-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --accent-gradient: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            --tech-blue: #667eea;
+            --tech-purple: #764ba2;
+            --tech-pink: #f093fb;
+            --coral: #ff6b6b;
+            --gold: #ffd700;
+            --dark-bg: #1a1a2e;
+            --mid-bg: #16213e;
+            --light-bg: #0f3460;
+            --card-bg: rgba(255,255,255,0.08);
+            --card-border: rgba(255,255,255,0.15);
+            --glass-bg: rgba(255,255,255,0.1);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.8);
+            --glow-purple: rgba(118, 75, 162, 0.5);
+            --glow-pink: rgba(240, 147, 251, 0.4);
+            --glow-blue: rgba(102, 126, 234, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 30%, #0f3460 60%, #1a1a2e 100%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* 夢幻星空背景動畫 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(102, 126, 234, 0.3) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 30%, rgba(118, 75, 162, 0.25) 0%, transparent 40%),
+                radial-gradient(ellipse at 40% 80%, rgba(240, 147, 251, 0.2) 0%, transparent 40%),
+                radial-gradient(ellipse at 90% 90%, rgba(255, 107, 107, 0.15) 0%, transparent 40%);
+            animation: bgFloat 25s ease-in-out infinite;
+        }
+
+        /* 星星粒子效果 */
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1px 1px at 160px 120px, rgba(255,255,255,0.8), transparent);
+            background-repeat: repeat;
+            background-size: 200px 150px;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(1deg); }
+            50% { transform: translate(-15px, 15px) rotate(-1deg); }
+            75% { transform: translate(10px, -10px) rotate(0.5deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Grid Pattern Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Navigation - 玻璃態效果 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .nav-logo-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .nav-logo-text span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--tech-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--tech-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--primary-gradient);
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--glow-purple);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--glow-pink);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 2rem 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #f093fb 30%, #667eea 60%, #fff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease 0.2s both, gradientShift 5s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--glow-purple);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--glow-pink);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--card-border);
+            padding: 14px 34px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--tech-pink);
+            color: var(--tech-pink);
+            background: rgba(240, 147, 251, 0.1);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            color: var(--text-secondary);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--tech-purple);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Interactive Image Section */
+        .future-city-section {
+            position: relative;
+        }
+
+        .image-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .main-image {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover .main-image {
+            transform: scale(1.02);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 60%, rgba(10, 10, 26, 0.9) 100%);
+            pointer-events: none;
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Department Cards Grid */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .dept-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(240, 147, 251, 0.5);
+            box-shadow: 0 20px 40px rgba(118, 75, 162, 0.3);
+        }
+
+        .dept-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .dept-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+        }
+
+        .dept-card.engineering .dept-icon { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .dept-card.health .dept-icon { background: linear-gradient(135deg, #10b981, #059669); }
+        .dept-card.creative .dept-icon { background: linear-gradient(135deg, #f472b6, #db2777); }
+
+        .dept-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .dept-college {
+            font-size: 0.8rem;
+            color: var(--tech-blue);
+            margin-bottom: 1rem;
+        }
+
+        .dept-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .dept-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dept-tag {
+            background: rgba(255,255,255,0.05);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .dept-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--tech-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: gap 0.3s ease;
+        }
+
+        .dept-link:hover {
+            gap: 12px;
+        }
+
+        /* College Tabs */
+        .college-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .college-tab {
+            padding: 12px 28px;
+            border-radius: 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .college-tab:hover {
+            border-color: var(--tech-purple);
+            color: var(--text-primary);
+        }
+
+        .college-tab.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: white;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Scholarship Section */
+        .scholarship-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 50%, rgba(240, 147, 251, 0.1) 100%);
+            border-radius: 30px;
+            padding: 60px;
+            margin: 60px auto;
+            max-width: 1200px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .scholarship-highlight {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .scholarship-amount {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .scholarship-label {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .scholarship-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .scholarship-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--card-border);
+        }
+
+        .scholarship-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            color: var(--tech-blue);
+        }
+
+        .scholarship-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Admission Channels */
+        .channels-section {
+            position: relative;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .channel-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .channel-card:hover {
+            border-color: var(--tech-purple);
+        }
+
+        .channel-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .channel-title span {
+            font-size: 1.5rem;
+        }
+
+        .channel-list {
+            list-style: none;
+        }
+
+        .channel-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .channel-list li:last-child {
+            border-bottom: none;
+        }
+
+        .channel-list li::before {
+            content: '→';
+            color: var(--tech-blue);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(118, 75, 162, 0.2) 100%);
+            padding: 100px 2rem;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .contact-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem 3rem;
+            min-width: 280px;
+        }
+
+        .contact-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--tech-purple);
+        }
+
+        .contact-card p {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .contact-card a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .qr-section {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .qr-item {
+            text-align: center;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 16px;
+            padding: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .qr-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 40px 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-info {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--tech-blue);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalIn 0.3s ease;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1rem;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-dept-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-dept-college {
+            color: var(--tech-blue);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-section {
+            margin-bottom: 2rem;
+        }
+
+        .modal-section h4 {
+            font-size: 1rem;
+            color: var(--tech-purple);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-section p, .modal-section ul {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .modal-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .modal-section ul li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .modal-section ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--tech-blue);
+        }
+
+        .modal-cta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 1rem 60px;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            section {
+                padding: 60px 1rem;
+            }
+
+            .scholarship-section {
+                padding: 40px 1.5rem;
+                border-radius: 20px;
+            }
+
+            .channels-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-section {
+                padding: 60px 1rem;
+            }
+
+            .modal {
+                max-height: 90vh;
+                border-radius: 20px 20px 0 0;
+                position: fixed;
+                bottom: 0;
+            }
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        /* Mobile Bottom Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            z-index: 1000;
+            padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .mobile-nav-links li a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.65rem;
+            padding: 4px 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-links li a span {
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+        }
+
+        .mobile-nav-links li a:hover,
+        .mobile-nav-links li a:active {
+            color: var(--tech-blue);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-nav {
+                display: block;
+            }
+            .fab {
+                bottom: 90px;
+            }
+            footer {
+                padding-bottom: 80px;
+            }
+        }
+
+        /* 媒體播放器樣式 */
+        .media-player-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2.5rem 0;
+            padding: 0 1rem;
+        }
+
+        .media-player {
+            position: relative;
+            max-width: 800px;
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px var(--glow-purple);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .media-player-gif {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: pointer;
+            transition: filter 0.3s ease;
+        }
+
+        .media-player-gif.paused {
+            filter: brightness(0.7);
+        }
+
+        .media-player-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .media-player-overlay.playing {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .media-player-overlay:hover {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px var(--glow-purple);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px var(--glow-pink);
+        }
+
+        .play-btn svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+            margin-left: 5px;
+        }
+
+        .play-btn.playing svg {
+            margin-left: 0;
+        }
+
+        .media-player-title {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .media-player-title span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .media-player {
+                border-radius: 16px;
+            }
+            .play-btn {
+                width: 60px;
+                height: 60px;
+            }
+            .play-btn svg {
+                width: 25px;
+                height: 25px;
+            }
+        }
+
+        /* Clickable Department Tags */
+        .dept-tag-link {
+            background: rgba(255,255,255,0.05);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dept-tag-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .fab-main {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--glow-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .fab-main:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px var(--glow-pink);
+        }
+
+        /* LINE QR Modal */
+        .qr-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .qr-modal-overlay.active {
+            display: flex;
+        }
+
+        .qr-modal {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 350px;
+            width: 100%;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        .qr-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .qr-modal-close:hover {
+            color: #333;
+        }
+
+        /* Video Card Styles */
+        .video-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: var(--tech-blue);
+        }
+
+        .video-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-card-title {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Loading Animation */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--card-border);
+            border-top-color: var(--tech-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <p class="loading-text">探索未來城市...</p>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-animation"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">
+            <div class="nav-logo-icon">CSU</div>
+            <div class="nav-logo-text">
+                正修科技大學
+                <span>Cheng Shiu University</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#departments">科系總覽</a></li>
+            <li><a href="#features">選擇正修的10大理由</a></li>
+            <li><a href="#scholarship">獎助學金</a></li>
+            <li><a href="#admission">入學管道</a></li>
+            <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+        <a href="https://www.csu.edu.tw" target="_blank" class="nav-cta">官方網站 →</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">🎓 115學年度招生中 · 璀璨六秩 60週年校慶</div>
+        <h1 class="hero-title">未來城市的學科交織</h1>
+        <p class="hero-subtitle">
+            在正修，你不只是選一個科系，而是選擇一種改變世界的方式。
+            從工程到設計，從管理到健康照護，每一個專業都在編織未來城市的藍圖。
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">60</div>
+                <div class="stat-label">年專業辦學</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15萬+</div>
+                <div class="stat-label">校友人脈</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">284</div>
+                <div class="stat-label">國際合作機構</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">32</div>
+                <div class="stat-label">技能檢定場地</div>
+            </div>
+        </div>
+        <div class="hero-buttons">
+            <a href="#departments" class="btn-primary">🚀 探索科系</a>
+            <a href="#admission" class="btn-secondary">入學管道</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Future City Image Section -->
+    <section class="future-city-section" id="future-city">
+        <div class="section-header">
+            <span class="section-badge">🌆 互動探索</span>
+            <h2 class="section-title">你想成為畫面中的哪一個人？</h2>
+            <p class="section-subtitle">這張圖中的每一個人，都可能是未來的你</p>
+        </div>
+        
+        <div class="image-container">
+            <img src="未來城市的學科交織_.png" 
+                 alt="未來城市的學科交織" class="main-image" 
+                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271000%27 height=%27700%27%3E%3Crect fill=%27%23667eea%27 width=%271000%27 height=%27700%27/%3E%3Ctext x=%27500%27 y=%27350%27 text-anchor=%27middle%27 fill=%27white%27 font-size=%2724%27%3E未來城市的學科交織%3C/text%3E%3C/svg%3E'">
+            <div class="image-overlay"></div>
+            <div class="image-caption">
+                👆 每個專業都在這座城市中扮演重要角色，點擊下方科系卡片了解更多
+            </div>
+        </div>
+
+        <!-- 正修科大邀請函 媒體播放器 -->
+        <div class="media-player-container">
+            <div class="media-player" id="mediaPlayer">
+                <img src="正修科大邀請函_你的未來_01-27_.gif" 
+                     alt="正修科大邀請函：你的未來" 
+                     class="media-player-gif paused" 
+                     id="invitationGif">
+                <div class="media-player-overlay" id="playerOverlay" onclick="toggleMediaPlayer()">
+                    <button class="play-btn" id="playBtn">
+                        <svg viewBox="0 0 24 24" id="playIcon">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="media-player-title">
+                🎬 <span>正修科大邀請函：你的未來</span> — 點擊播放
+            </div>
+            <audio id="invitationAudio">
+                <source src="正修科大邀請函_你的未來_01-27_.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments">
+        <div class="section-header">
+            <span class="section-badge">📚 科系總覽</span>
+            <h2 class="section-title">三大學院，無限可能</h2>
+            <p class="section-subtitle">選擇你願意每天投入的那件事</p>
+        </div>
+
+        <div class="college-tabs">
+            <button class="college-tab active" data-college="all">全部科系</button>
+            <button class="college-tab" data-college="engineering">🔧 工學院</button>
+            <button class="college-tab" data-college="health">💚 健康暨管理學院</button>
+            <button class="college-tab" data-college="creative">🎨 生活創意學院</button>
+        </div>
+
+        <div class="dept-grid" id="deptGrid">
+            <!-- Engineering Departments -->
+            <div class="dept-card engineering" data-college="engineering" data-dept="civil">
+                <div class="dept-icon">🏗️</div>
+                <h3 class="dept-name"><a href="https://civil.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">土木與空間資訊系</a></h3>
+                <p class="dept-college">工學院 College of Engineering</p>
+                <p class="dept-desc">負責道路、捷運、高樓、防災設計。空間資訊（GIS）結合無人機，打造智慧城市、災害預警系統。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">無人機</span>
+                    <span class="dept-tag">BIM建模</span>
+                    <span class="dept-tag">3D雷射掃描</span>
+                    <span class="dept-tag">GIS</span>
+                    <a href="https://civil.csu.edu.tw/p/412-1097-1599.php?Lang=zh-tw" target="_blank" class="dept-tag-link">✨ 亮點</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('civil')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card engineering" data-college="engineering" data-dept="electronic">
+                <div class="dept-icon">💡</div>
+                <h3 class="dept-name"><a href="https://ee.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">電子工程系</a></h3>
+                <p class="dept-college">工學院 College of Engineering</p>
+                <p class="dept-desc">半導體與AI技能加值！以微電子技能與智能技術應用為發展主軸，培養物聯網、AI人工智慧、晶片製作人才。<br><strong style="color: var(--tech-blue);">📜 本系所學歷受到華盛頓公約組織會員國承認</strong></p>
+                <div class="dept-tags">
+                    <span class="dept-tag">半導體</span>
+                    <span class="dept-tag">AI</span>
+                    <span class="dept-tag">物聯網</span>
+                    <span class="dept-tag">5G</span>
+                    <a href="https://ee.csu.edu.tw/p/404-1098-13316.php?Lang=zh-tw" target="_blank" class="dept-tag-link">🏆 獲獎</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('electronic')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card engineering" data-college="engineering" data-dept="mechanical">
+                <div class="dept-icon">⚙️</div>
+                <h3 class="dept-name"><a href="https://me.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">機械工程系</a></h3>
+                <p class="dept-college">工學院 College of Engineering</p>
+                <p class="dept-desc">全國唯一「五軸切削技術人才培育基地」！與台積電、日月光等大廠產學合作，學以致用、畢業即就業。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">CNC加工</span>
+                    <span class="dept-tag">智慧製造</span>
+                    <span class="dept-tag">機器人</span>
+                    <span class="dept-tag">航太</span>
+                    <a href="https://me.csu.edu.tw/p/412-1129-881.php?Lang=zh-tw" target="_blank" class="dept-tag-link">🔬 特色實驗室</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('mechanical')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card engineering" data-college="engineering" data-dept="electrical">
+                <div class="dept-icon">⚡</div>
+                <h3 class="dept-name"><a href="https://ee.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">電機工程系</a></h3>
+                <p class="dept-college">工學院 College of Engineering</p>
+                <p class="dept-desc">電力與能源、控制工程、人工智慧應用，培育電動車及電動機車專業人才，讓學生畢業即就業。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">電動車</span>
+                    <span class="dept-tag">綠能</span>
+                    <span class="dept-tag">太陽能</span>
+                    <span class="dept-tag">自動化</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('electrical')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card engineering" data-college="engineering" data-dept="ie">
+                <div class="dept-icon">📊</div>
+                <h3 class="dept-name"><a href="https://ie.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">工業工程與管理系</a></h3>
+                <p class="dept-college">工學院 College of Engineering</p>
+                <p class="dept-desc">智慧化生產、品質最佳化、供應鏈管理、大數據分析，協助企業提升生產效率、降低成本。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">智慧製造</span>
+                    <span class="dept-tag">供應鏈</span>
+                    <span class="dept-tag">大數據</span>
+                    <span class="dept-tag">豐田式管理</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('ie')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card engineering" data-college="engineering" data-dept="architecture">
+                <div class="dept-icon">🏛️</div>
+                <h3 class="dept-name"><a href="https://arch.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">建築與室內設計系</a></h3>
+                <p class="dept-college">工學院 College of Engineering</p>
+                <p class="dept-desc">南方數位建築與實做的搖籃！導入BIM、VR、3D列印、AI架構創新課程，培育永續設計人才。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">BIM</span>
+                    <span class="dept-tag">VR設計</span>
+                    <span class="dept-tag">3D列印</span>
+                    <span class="dept-tag">永續建築</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('architecture')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card engineering" data-college="engineering" data-dept="csie">
+                <div class="dept-icon">💻</div>
+                <h3 class="dept-name"><a href="https://csie.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">資訊工程系</a></h3>
+                <p class="dept-college">工學院 College of Engineering</p>
+                <p class="dept-desc">智慧永續為核心！AI應用、XR技術、資安科技三大發展重點，與台積電、日月光等知名企業合作。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">AI</span>
+                    <span class="dept-tag">XR/VR</span>
+                    <span class="dept-tag">資安</span>
+                    <span class="dept-tag">程式開發</span>
+                    <a href="https://csie.csu.edu.tw/p/412-1106-1114.php?Lang=zh-tw" target="_blank" class="dept-tag-link">🌟 特色發展</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('csie')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card engineering" data-college="engineering" data-dept="esports">
+                <div class="dept-icon">🎮</div>
+                <h3 class="dept-name"><a href="https://esports.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">電競科技系</a></h3>
+                <p class="dept-college">工學院 College of Engineering</p>
+                <p class="dept-desc">把興趣變成專業！培養電競設備服務、遊戲設計、資料分析與運營管理專業人才。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">電競</span>
+                    <span class="dept-tag">遊戲開發</span>
+                    <span class="dept-tag">直播</span>
+                    <span class="dept-tag">賽事企劃</span>
+                    <a href="https://estm.csu.edu.tw/p/412-1108-2599.php?Lang=zh-tw" target="_blank" class="dept-tag-link">✨ 亮點</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('esports')">了解更多 →</a>
+            </div>
+
+            <!-- Health & Management Departments -->
+            <div class="dept-card health" data-college="health" data-dept="ba">
+                <div class="dept-icon">💼</div>
+                <h3 class="dept-name"><a href="https://ba.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">企業管理系</a></h3>
+                <p class="dept-college">健康暨管理學院 College of Health and Management</p>
+                <p class="dept-desc">活化三創易就業！透過「創意、創新、創業」教學，培養具國際觀、創新及專業的全方位管理人才。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">行銷</span>
+                    <span class="dept-tag">創業</span>
+                    <span class="dept-tag">電子商務</span>
+                    <span class="dept-tag">海外見習</span>
+                    <a href="https://ba.csu.edu.tw/p/404-1110-2949.php?Lang=zh-tw" target="_blank" class="dept-tag-link">🏆 獲獎</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('ba')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card health" data-college="health" data-dept="im">
+                <div class="dept-icon">📱</div>
+                <h3 class="dept-name"><a href="https://im.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">資訊管理系</a></h3>
+                <p class="dept-college">健康暨管理學院 College of Health and Management</p>
+                <p class="dept-desc">AI創新×數位轉型，雙倍專業力！培育兼具資訊與管理專業素養、實作技能及創新思考的人才。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">AI應用</span>
+                    <span class="dept-tag">數位轉型</span>
+                    <span class="dept-tag">App開發</span>
+                    <span class="dept-tag">雲端</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('im')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card health" data-college="health" data-dept="finance">
+                <div class="dept-icon">💰</div>
+                <h3 class="dept-name"><a href="https://finance.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">金融管理系</a></h3>
+                <p class="dept-college">健康暨管理學院 College of Health and Management</p>
+                <p class="dept-desc">財富管理、金融行銷、財務規劃三大專業領域，四間特色金融專業實習室，理論與實務並重。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">投資理財</span>
+                    <span class="dept-tag">銀行</span>
+                    <span class="dept-tag">證券</span>
+                    <span class="dept-tag">保險</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('finance')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card health" data-college="health" data-dept="childcare">
+                <div class="dept-icon">👶</div>
+                <h3 class="dept-name"><a href="https://ecce.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">幼兒保育系</a></h3>
+                <p class="dept-college">健康暨管理學院 College of Health and Management</p>
+                <p class="dept-desc">優質辦學正修幼保！設有托育教學組與家庭社工組，培育具嬰幼兒教保學理與專業助人社會工作人才。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">托育</span>
+                    <span class="dept-tag">幼教師</span>
+                    <span class="dept-tag">社工</span>
+                    <span class="dept-tag">兒福機構</span>
+                    <a href="https://ecce.csu.edu.tw/p/412-1114-707.php?Lang=zh-tw" target="_blank" class="dept-tag-link">🏆 獲獎</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('childcare')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card health" data-college="health" data-dept="ltc">
+                <div class="dept-icon">🤝</div>
+                <h3 class="dept-name"><a href="https://lchm.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">長期照護與健康管理系</a></h3>
+                <p class="dept-college">健康暨管理學院 College of Health and Management</p>
+                <p class="dept-desc">打造「青銀代間」共融社會！對焦高齡社會職場需求，導入智慧醫療資訊運用，培育多元長照人才。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">長照</span>
+                    <span class="dept-tag">健康管理</span>
+                    <span class="dept-tag">智慧醫療</span>
+                    <span class="dept-tag">高齡服務</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('ltc')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card health" data-college="health" data-dept="nursing">
+                <div class="dept-icon">🏥</div>
+                <h3 class="dept-name"><a href="https://nursing.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">護理系</a></h3>
+                <p class="dept-college">健康暨管理學院 College of Health and Management</p>
+                <p class="dept-desc">開啟專業×溫度×無限可能的護理人生！與高雄長庚紀念醫院合作，融入資訊、科技、智能的新時代護理。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">臨床護理</span>
+                    <span class="dept-tag">公衛</span>
+                    <span class="dept-tag">健康管理</span>
+                    <span class="dept-tag">偏鄉服務</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('nursing')">了解更多 →</a>
+            </div>
+
+            <!-- Creative Departments -->
+            <div class="dept-card creative" data-college="creative" data-dept="cosmetics">
+                <div class="dept-icon">💄</div>
+                <h3 class="dept-name"><a href="https://cosmetics.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">化妝品與時尚彩妝系</a></h3>
+                <p class="dept-college">生活創意學院 College of Life and Creativity</p>
+                <p class="dept-desc">選擇妝彩，學習精彩！化妝品技術發展與時尚造型設計，兼具科技宏觀視野與人本關懷美德。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">彩妝</span>
+                    <span class="dept-tag">化妝品研發</span>
+                    <span class="dept-tag">美容SPA</span>
+                    <span class="dept-tag">時尚造型</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('cosmetics')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card creative" data-college="creative" data-dept="afl">
+                <div class="dept-icon">🌏</div>
+                <h3 class="dept-name"><a href="https://afl.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">應用外語系</a></h3>
+                <p class="dept-college">生活創意學院 College of Life and Creativity</p>
+                <p class="dept-desc">語言＋專業＝國際競爭力！外籍師資與線上教育資源，潛移默化中增進外語學習興趣。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">國際業務</span>
+                    <span class="dept-tag">翻譯</span>
+                    <span class="dept-tag">航空</span>
+                    <span class="dept-tag">外商</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('afl')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card creative" data-college="creative" data-dept="leisure">
+                <div class="dept-icon">🏃</div>
+                <h3 class="dept-name"><a href="https://leisure.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">休閒與運動管理系</a></h3>
+                <p class="dept-college">生活創意學院 College of Life and Creativity</p>
+                <p class="dept-desc">力與美展現，質與量改變！培育全方位競技性、健身性與休閒性活動指導人才。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">運動產業</span>
+                    <span class="dept-tag">健身教練</span>
+                    <span class="dept-tag">活動規劃</span>
+                    <span class="dept-tag">養生保健</span>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('leisure')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card creative" data-college="creative" data-dept="tourism">
+                <div class="dept-icon">✈️</div>
+                <h3 class="dept-name"><a href="https://tour.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">觀光遊憩系</a></h3>
+                <p class="dept-college">生活創意學院 College of Life and Creativity</p>
+                <p class="dept-desc">生活玩創意，智慧加科技！培育觀光旅遊及旅館管理之中、高階管理人才。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">旅行社</span>
+                    <span class="dept-tag">飯店</span>
+                    <span class="dept-tag">導遊領隊</span>
+                    <span class="dept-tag">會展規劃</span>
+                    <a href="https://tourism.csu.edu.tw/p/412-1136-3484.php?Lang=zh-tw" target="_blank" class="dept-tag-link">📚 學優</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('tourism')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card creative" data-college="creative" data-dept="dmd">
+                <div class="dept-icon">🎬</div>
+                <h3 class="dept-name"><a href="https://dmd.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">數位多媒體設計系</a></h3>
+                <p class="dept-college">生活創意學院 College of Life and Creativity</p>
+                <p class="dept-desc">新一代動畫遊戲人才培育基地！互動遊戲、動畫設計、影像特效，增添科技藝術展演與虛擬主播課程。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">遊戲設計</span>
+                    <span class="dept-tag">動畫</span>
+                    <span class="dept-tag">UI/UX</span>
+                    <span class="dept-tag">VTuber</span>
+                    <a href="https://site-dmd-g.mystrikingly.com/?ctNode=14051&idPath=9263_14039" target="_blank" class="dept-tag-link">🔥 熱血原創</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('dmd')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card creative" data-college="creative" data-dept="vcd">
+                <div class="dept-icon">🎨</div>
+                <h3 class="dept-name"><a href="https://vcd.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">視覺傳達設計系</a></h3>
+                <p class="dept-college">生活創意學院 College of Life and Creativity</p>
+                <p class="dept-desc">創新視界、美學實踐！品牌與溝通設計、智慧與數位媒體應用、產品工藝研發、藝術保存修復。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">品牌設計</span>
+                    <span class="dept-tag">德國紅點獎</span>
+                    <span class="dept-tag">金蜂獎</span>
+                    <span class="dept-tag">文創</span>
+                    <a href="https://vcd.csu.edu.tw/p/412-1137-1049.php?Lang=zh-tw" target="_blank" class="dept-tag-link">💡 創意</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('vcd')">了解更多 →</a>
+            </div>
+
+            <div class="dept-card creative" data-college="creative" data-dept="fbm">
+                <div class="dept-icon">👨‍🍳</div>
+                <h3 class="dept-name"><a href="https://fbm.csu.edu.tw" target="_blank" style="color: inherit; text-decoration: none; cursor: pointer;" onmouseover="this.style.color='#b0e0e6'" onmouseout="this.style.color='inherit'">餐飲管理系</a></h3>
+                <p class="dept-college">生活創意學院 College of Life and Creativity</p>
+                <p class="dept-desc">學而以致用，在學即就業！結合智慧AI、餐飲產業趨勢，培育具全面餐飲知能與精湛廚藝技術人才。</p>
+                <div class="dept-tags">
+                    <span class="dept-tag">中西餐</span>
+                    <span class="dept-tag">烘焙</span>
+                    <span class="dept-tag">餐飲創業</span>
+                    <span class="dept-tag">國際競賽</span>
+                    <a href="https://fbm.csu.edu.tw/p/412-1139-1809.php?Lang=zh-tw" target="_blank" class="dept-tag-link">🏅 競賽風雲榜</a>
+                </div>
+                <a href="#" class="dept-link" onclick="openModal('fbm')">了解更多 →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why CSU Section -->
+    <section id="features">
+        <div class="section-header">
+            <span class="section-badge">⭐ 選擇正修</span>
+            <h2 class="section-title">選擇正修的10大理由</h2>
+            <p class="section-subtitle">教學卓越 · 產學典範 · 永續發展</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-number">01</div>
+                <h4 class="feature-title">校友15萬餘人</h4>
+                <p class="feature-desc">累積黃金人脈存摺，學長姐傳承學弟妹，一同貢獻所學</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">02</div>
+                <h4 class="feature-title">打造一生四師</h4>
+                <p class="feature-desc">主任導師、班級導師、校友導師、業界導師，學習生涯解惑</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">03</div>
+                <h4 class="feature-title">學區環境機能佳</h4>
+                <p class="feature-desc">澄清湖畔，坐擁文山特區，學習及打工、生活機能便利</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">04</div>
+                <h4 class="feature-title">技能檢定場地</h4>
+                <p class="feature-desc">設有22個職類32個職級技術士檢定場地，為各級學校之冠</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">05</div>
+                <h4 class="feature-title">證照輔導班</h4>
+                <p class="feature-desc">專業在手免煩惱，專業課程大力丸助你一臂之力</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">06</div>
+                <h4 class="feature-title">語言學習中心</h4>
+                <p class="feature-desc">外籍師資與線上教育資源，潛移默化中增進外語學習興趣</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">07</div>
+                <h4 class="feature-title">學習不設限</h4>
+                <p class="feature-desc">開設跨領域學分學程及微學分學程，第二專長免煩惱</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">08</div>
+                <h4 class="feature-title">學生適性輔導</h4>
+                <p class="feature-desc">志趣不合，協助輔導生涯規劃，就學就業不徬徨</p>
+            </div>
+            <div class="feature-card" style="cursor: pointer;" onclick="window.open('https://apms.csu.edu.tw/hes_web/event/all', '_blank')">
+                <div class="feature-number">09</div>
+                <h4 class="feature-title">多彩大學生活 & 多元化社團活動 & 斜槓能力</h4>
+                <p class="feature-desc">豐富多樣社團選擇，多采多姿大學生活，培養斜槓能力 <span style="color: #b0e0e6;">→ 點擊了解更多</span></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-number">10</div>
+                <h4 class="feature-title">豐富獎助學金</h4>
+                <p class="feature-desc">協助弱勢或有需求的學生，安心就學翻轉人生</p>
+            </div>
+            
+            <!-- 11 正修歡迎你 -->
+            <div class="feature-card" style="display: flex; flex-direction: column; align-items: center;">
+                <div class="feature-number">11</div>
+                <h4 class="feature-title">正修歡迎你</h4>
+                <a href="https://www.youtube.com/watch?v=ZODt_NOQU5I" target="_blank" class="video-card" style="margin-top: 1rem; max-width: 280px;">
+                    <img src="校長的話-正修歡迎你.png" alt="校長的話-正修歡迎你">
+                    <div class="video-card-title">▶ 觀看校長的話</div>
+                </a>
+            </div>
+            
+            <!-- 12 選擇正修科大的優勢 -->
+            <div class="feature-card" style="display: flex; flex-direction: column; align-items: center;">
+                <div class="feature-number">12</div>
+                <h4 class="feature-title">選擇正修科大的優勢</h4>
+                <a href="https://www.youtube.com/watch?v=6QEn_d_St8o" target="_blank" class="video-card" style="margin-top: 1rem; max-width: 280px;">
+                    <img src="選擇正修科大的優勢.png" alt="選擇正修科大的優勢">
+                    <div class="video-card-title">▶ 觀看優勢介紹</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scholarship Section -->
+    <div class="scholarship-section" id="scholarship">
+        <div class="scholarship-highlight">
+            <p class="scholarship-label">五專新生入學獎學金最高可領</p>
+            <div class="scholarship-amount">100萬元</div>
+            <p class="scholarship-label">讓你的大學夢更有力！</p>
+        </div>
+
+        <div class="scholarship-cards">
+            <div class="scholarship-card">
+                <h4>🌟 繁星計劃</h4>
+                <p>錄取並完成註冊就讀者，可獲得入學獎學金2萬元，分二學年四學期發給。可申請海外學習體驗計畫全額補助。</p>
+            </div>
+            <div class="scholarship-card">
+                <h4>📝 申請入學</h4>
+                <p>正取生可獲得入學獎學金1萬元，分二學期發給。錄取生可申請海外學習體驗計畫全額補助（含機票、住宿、課程）。</p>
+            </div>
+            <div class="scholarship-card">
+                <h4>🎯 技優甄審</h4>
+                <p>以第一志願錄取並完成註冊就讀者，可獲得入學獎學金1萬元。具學雜費減免資格，另可申請勵學金8千元。</p>
+            </div>
+            <div class="scholarship-card">
+                <h4>🏠 宜花東離島</h4>
+                <p>凡宜、花、東、離島之應屆畢業生，經由日間部四技、五專聯合招生管道錄取，申請本校正修宿舍獎助一年全額住宿費。</p>
+            </div>
+            <div class="scholarship-card">
+                <h4>💚 長護新星</h4>
+                <p>錄取並完成註冊就讀日二技長期照護與健康管理系、日四技護理系者，可獲得入學獎學金5千元。</p>
+            </div>
+            <div class="scholarship-card">
+                <h4>🎖️ ROTC大學儲備軍官</h4>
+                <p>學雜費全額補助、每學期5,000元書籍費、每月12,000元生活費。畢業後任官起薪52,210元。</p>
+            </div>
+            <div class="scholarship-card">
+                <h4><a href="https://osa.csu.edu.tw/p/412-1069-423.php?Lang=zh-tw" target="_blank" style="color: inherit; text-decoration: none;">💰 校內外獎助學金 →</a></h4>
+                <p>多元獎助學金資源，協助有需要的學生安心就學。點擊了解更多校內外獎助學金申請資訊。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admission Section -->
+    <section class="channels-section" id="admission">
+        <div class="section-header">
+            <span class="section-badge">🚪 入學管道</span>
+            <h2 class="section-title">多元入學管道</h2>
+            <p class="section-subtitle">不同背景，同樣精彩的起點</p>
+        </div>
+
+        <div class="channels-grid">
+            <div class="channel-card">
+                <div class="channel-title">
+                    <span>🎓</span> 國中畢業生
+                </div>
+                <ul class="channel-list">
+                    <li>五專完全免試入學</li>
+                    <li>五專優先免試入學</li>
+                    <li>南區五專聯合免試</li>
+                    <li>五專免試入學續招</li>
+                </ul>
+            </div>
+
+            <div class="channel-card">
+                <div class="channel-title">
+                    <span>📚</span> 普通高中/綜合高中
+                </div>
+                <ul class="channel-list">
+                    <li>四技特殊選才（特殊指定比賽）</li>
+                    <li>四技申請入學（學科能力測驗）</li>
+                    <li>四技技優甄審（技藝能傑出）</li>
+                    <li>四技運動單招（運動專才）</li>
+                    <li>（進）四技獨立招生（100%書審）</li>
+                </ul>
+            </div>
+
+            <div class="channel-card">
+                <div class="channel-title">
+                    <span>🔧</span> 技術型高中/綜合高中
+                </div>
+                <ul class="channel-list">
+                    <li>四技聯合甄選入學（統一入學測驗）</li>
+                    <li>四技聯合登記分發</li>
+                    <li>四技特殊選才</li>
+                    <li>四技技職繁星（高職學校推薦）</li>
+                    <li>四技技優甄審</li>
+                    <li>四技獨立招生</li>
+                    <li>進修部四技、二專獨招 / 產學攜手專班</li>
+                </ul>
+            </div>
+
+            <div class="channel-card">
+                <div class="channel-title">
+                    <span>🌍</span> 其他升學管道
+                </div>
+                <ul class="channel-list">
+                    <li>碩士班 / 碩士在職專班 / 博士班</li>
+                    <li>轉學招生</li>
+                    <li>僑生專班 / 學分班 / 推廣教育班</li>
+                    <li>國際專修部 / 國際學生專班</li>
+                    <li>四年制產學合作學士僑生專班</li>
+                    <li>外國學生申請入學</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <span class="section-badge">📞 聯絡我們</span>
+            <h2 class="section-title">開始你的正修之旅</h2>
+            <p class="section-subtitle">有任何問題歡迎聯繫我們，專人為您服務</p>
+        </div>
+
+        <div class="contact-cards">
+            <div class="contact-card">
+                <h4>📍 校址</h4>
+                <p>高雄市鳥松區澄清路840號</p>
+            </div>
+            <div class="contact-card">
+                <h4>📞 總機</h4>
+                <p><a href="tel:07-7358800">07-7358800</a></p>
+            </div>
+            <div class="contact-card">
+                <h4>📠 招生處</h4>
+                <p><a href="tel:07-7310203">07-7310203</a></p>
+            </div>
+        </div>
+
+        <div class="qr-section">
+            <div class="qr-item">
+                <a href="https://line.me/R/" target="_blank" style="text-decoration: none;">
+                    <div class="qr-code">
+                        <img src="正修_LINE__官方帳號一對一專人解說.jpg" alt="正修 LINE@ 官方帳號" style="width: 130px; height: 130px; object-fit: contain;" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=&quot;0 0 100 100&quot; width=&quot;130&quot; height=&quot;130&quot;><rect fill=&quot;#06C755&quot; width=&quot;100&quot; height=&quot;100&quot; rx=&quot;10&quot;/><text x=&quot;50&quot; y=&quot;55&quot; text-anchor=&quot;middle&quot; fill=&quot;white&quot; font-size=&quot;12&quot; font-weight=&quot;bold&quot;>LINE@</text></svg>';">
+                    </div>
+                    <p class="qr-label">正修 LINE@ 官方帳號<br>一對一專人解說</p>
+                </a>
+            </div>
+            <div class="qr-item">
+                <a href="https://visit.csu.edu.tw/" target="_blank" style="text-decoration: none;">
+                    <div class="qr-code">
+                        <svg viewBox="0 0 100 100" width="130" height="130">
+                            <rect fill="#10b981" x="10" y="10" width="25" height="25" rx="4"/>
+                            <rect fill="#10b981" x="65" y="10" width="25" height="25" rx="4"/>
+                            <rect fill="#10b981" x="10" y="65" width="25" height="25" rx="4"/>
+                            <rect fill="#059669" x="40" y="40" width="20" height="20" rx="3"/>
+                            <text x="50" y="55" text-anchor="middle" fill="white" font-size="6" font-weight="bold">招生</text>
+                        </svg>
+                    </div>
+                    <p class="qr-label">招生訊息網<br>最新招生資訊</p>
+                </a>
+            </div>
+            <div class="qr-item">
+                <a href="https://survey.csu.edu.tw/" target="_blank" style="text-decoration: none;">
+                    <div class="qr-code">
+                        <svg viewBox="0 0 100 100" width="130" height="130">
+                            <rect fill="#f472b6" x="10" y="10" width="25" height="25" rx="4"/>
+                            <rect fill="#f472b6" x="65" y="10" width="25" height="25" rx="4"/>
+                            <rect fill="#f472b6" x="10" y="65" width="25" height="25" rx="4"/>
+                            <rect fill="#db2777" x="40" y="40" width="20" height="20" rx="3"/>
+                            <text x="50" y="55" text-anchor="middle" fill="white" font-size="6" font-weight="bold">意願</text>
+                        </svg>
+                    </div>
+                    <p class="qr-label">入學意願調查<br>登記您的興趣</p>
+                </a>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <a href="https://www.csu.edu.tw" target="_blank" class="btn-primary">
+                🌐 前往正修科大官網
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">正修科技大學 CSU</div>
+        <p class="footer-info">
+            Cheng Shiu University · Since 1965 · 璀璨六秩<br>
+            高雄市鳥松區澄清路840號（澄清湖畔）
+        </p>
+        <div class="footer-links">
+            <a href="https://www.csu.edu.tw" target="_blank">學校官網</a>
+            <a href="https://coe.csu.edu.tw" target="_blank">工學院</a>
+            <a href="https://cohm.csu.edu.tw" target="_blank">健康暨管理學院</a>
+            <a href="https://humanities.csu.edu.tw" target="_blank">生活創意學院</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.8rem; color: var(--text-secondary);">
+            © 2025 正修科技大學 All Rights Reserved
+        </p>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fab">
+        <button class="fab-main" onclick="openLineQR()" title="LINE 諮詢">
+            💬
+        </button>
+    </div>
+
+    <!-- LINE QR Code Modal -->
+    <div class="qr-modal-overlay" id="lineQRModal" onclick="closeLineQR(event)">
+        <div class="qr-modal" onclick="event.stopPropagation()">
+            <button class="qr-modal-close" onclick="closeLineQR()">✕</button>
+            <h3 style="text-align: center; margin-bottom: 1rem; color: #4a90b8;">正修科大招生官網</h3>
+            <p style="text-align: center; margin-bottom: 1rem; color: #333;">掃描 QR Code 加入 LINE@ 一對一專人解說</p>
+            <div style="text-align: center;">
+                <img src="正修_LINE__官方帳號一對一專人解說.jpg" alt="正修LINE@ QR Code" style="max-width: 250px; border-radius: 10px;">
+            </div>
+            <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #666;">或直接點擊下方按鈕</p>
+            <div style="text-align: center; margin-top: 0.5rem;">
+                <a href="https://line.me/R/" target="_blank" style="display: inline-block; background: #06C755; color: white; padding: 10px 30px; border-radius: 25px; text-decoration: none; font-weight: bold;">開啟 LINE</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <ul class="mobile-nav-links">
+            <li><a href="#departments"><span>📚</span>科系總覽</a></li>
+            <li><a href="#features"><span>⭐</span>選正修的10大理由</a></li>
+            <li><a href="#scholarship"><span>🎓</span>獎助學金</a></li>
+            <li><a href="#admission"><span>🚪</span>入學管道</a></li>
+            <li><a href="#contact"><span>📞</span>聯絡我們</a></li>
+        </ul>
+    </nav>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-dept-name" id="modalDeptName">科系名稱</h3>
+                    <p class="modal-dept-college" id="modalDeptCollege">學院名稱</p>
+                </div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Department Data
+        const deptData = {
+            civil: {
+                name: '土木與空間資訊系',
+                college: '工學院 Department of Civil Engineering and Geomatics',
+                phone: '07-735-8800, ext.3102',
+                intro: '本系掌握產業未來趨勢並專注最新科技應用，教學以理論與實務並重，以無人機應用、3D雷射掃描測繪、非破壞檢測及再生複合材料研發等前瞻技術為核心，推動智慧城市與綠色建設的實踐應用。',
+                features: [
+                    '擁有勞動部認可之工程測量、地籍測量及建築製圖等多項技術士技能檢定考照場地',
+                    '設有BIM建模師及無人機操作證照的專業培訓',
+                    '曾協助台南震後重建，擁有豐富實務經驗',
+                    '提供無人機組裝訓練、3D雷射掃描、透地雷達探測等進階課程'
+                ],
+                careers: ['土木技師', '結構技師', '工程顧問', '都市規劃', '智慧城市', '國土測繪', '防災科技', '營造公司工程師', '公務人員'],
+                link: 'https://civil.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/civil.pdf'
+            },
+            electronic: {
+                name: '電子工程系',
+                college: '工學院 Department of Electronic Engineering',
+                phone: '07-735-8800, ext.3202',
+                intro: '秉持「技術導向」的教學研究目標，培養學生「電子專業」的實務能力，以「微電子技能」與「智能技術與應用」兩大領域為發展主軸，涵蓋物聯網技術、產業智動化技能、AI人工智慧、晶片製作與測試與綠能科技五大領域。📜 本系所學歷受到華盛頓公約組織會員國承認。',
+                features: [
+                    '與上市上櫃半導體公司產學合作，銜接學生校外實習',
+                    '積極推動專業證照輔導與學生校外實習',
+                    '指導學生參加國際發明展與校外競賽',
+                    '訓練學生成為技術導向的專業工程師',
+                    '🌐 學歷受華盛頓公約組織會員國承認，國際接軌無障礙'
+                ],
+                careers: ['半導體製程工程師', 'IC封裝測試', '物聯網應用', '智能控制', 'AI工程師', '太陽能光電', '儀器設備維護'],
+                link: 'https://ee.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/ee.pdf'
+            },
+            mechanical: {
+                name: '機械工程系',
+                college: '工學院 Department of Mechanical Engineering',
+                phone: '07-735-8800, ext.3303',
+                intro: '本系以精密製造與機電系統整合為發展核心，秉持良好教學品質及深厚的研究基礎，建構「CNC產業菁英訓練示範基地」、「機聯網」、「感知系統」與「機器人」等「智慧自動化產業菁英訓練基地」。112學年建置全國唯一「五軸切削技術人才培育基地」。',
+                features: [
+                    '全國唯一「五軸切削技術人才培育基地」',
+                    '與台積電、日月光、台灣高鐵、中鋼、漢翔航空等大廠產學合作',
+                    '設有25間專業實驗室',
+                    '學生可於在學期間進行有薪實習，畢業後有機會留任'
+                ],
+                careers: ['台積電', '日月光', '台灣高鐵', '中鋼', '漢翔航空', '長榮航太科技', '智慧製造工程師', 'CNC高手'],
+                link: 'https://me.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/me.pdf'
+            },
+            electrical: {
+                name: '電機工程系',
+                college: '工學院 Department of Electrical Engineering',
+                phone: '07-735-8800, ext.3402',
+                intro: '本系致力培育「電機設備和系統專業技術」暨「電動車及電動機車」人才，課程以「電力與能源」、「控制工程」、「人工智慧應用」與「電機類專業證照培訓」來突顯本系獨特性與實務性。',
+                features: [
+                    '輔導考取太陽光電設置乙級、電力電子乙級、工業配線乙級等專業證照',
+                    '培養電動車機電整合工程師及人工智慧核心能力',
+                    '藉校外實習與產學合作，獲得業界所需的實用技能',
+                    '輔導同學就業於國營事業的電機相關職類'
+                ],
+                careers: ['自動控制產業', '機電產業', '電機機械維修產業', '太陽能光電產業', '電動車產業', '國營事業', '電力工程師'],
+                link: 'https://ee.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/electrical.pdf'
+            },
+            ie: {
+                name: '工業工程與管理系',
+                college: '工學院 Department of Industrial Engineering and Management',
+                phone: '07-735-8800, ext.3502',
+                intro: '本系致力培育具備工程技術與管理整合能力之專業人才，因應產業智慧化與全球化發展的趨勢，以「智慧化生產、品質最佳化、供應鏈管理、大數據分析、物聯網應用及豐田式管理」為核心。',
+                features: [
+                    '課程設計重視跨領域學習與產業應用',
+                    '與多家知名企業簽訂產學合作與實習協定',
+                    '透過實習與課堂學習的結合，使學生提前接觸職場',
+                    '達到「學以致用、畢業即就業」的目標'
+                ],
+                careers: ['航太產業', '精密製造', '半導體', '光電', '智慧製造', '生產管理', '品質管理', '專案管理', '供應鏈管理'],
+                link: 'https://ie.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/iem.pdf'
+            },
+            architecture: {
+                name: '建築與室內設計系',
+                college: '工學院 Department of Architecture and Interior Design',
+                phone: '07-735-8800, ext.3602',
+                intro: '南方數位建築與實做的搖籃！本系以理論與實務並重，配合產業實際人才需求，強化工程實務管理、高階數位設計運用及實構築，導入BIM、空拍、VR、3D列印、CNC、雷射切割，並將AI架構融入創新課程中。',
+                features: [
+                    '四技日間部建築組及五專建築科畢業後具備有建築師應考資格',
+                    '四技日間部室內設計組及進修部不分組均可報考室內設計相關乙級技術士',
+                    '導入BIM、VR與AI架構創新課程',
+                    '許多校友在國際發展，及在高工職與大學任教'
+                ],
+                careers: ['建築師事務所', '建設公司', '營造廠', '景觀設計', '室內設計', '工程顧問', '個人工作室', '公部門任職'],
+                link: 'https://arch.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/archi.pdf'
+            },
+            csie: {
+                name: '資訊工程系',
+                college: '工學院 Department of Computer Science and Information Engineering',
+                phone: '07-735-8800, ext.3702',
+                intro: '資訊工程系以『智慧永續』作為永續經營核心理念，本系發展重點包括：(一) AI應用：深度學習、演算法之AI基礎模型研究 (二) XR技術：整合元宇宙XR技術開發環境 (三) 資安科技：發展資安攻防技術、數位鑑識等新型態攻防。',
+                features: [
+                    '與工研院、台積電、中光電、日月光、華泰、華東、頎邦、華新科等知名企業長期合作',
+                    'AI應用涵蓋機器學習、視覺理解、自然語言處理及生成式AI',
+                    'XR技術運用Unity IDE，程式設計、元件、素材與3D建模',
+                    '資安科技因應產業資訊安全需求，推廣ISO27001資訊安全管理系統'
+                ],
+                careers: ['軟體工程師', 'AI工程師', 'XR開發工程師', '資安工程師', '系統分析師', '物聯網開發', '雲端網管'],
+                link: 'https://csie.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/csie.pdf'
+            },
+            esports: {
+                name: '電競科技系',
+                college: '工學院 Department of E-Sports Technology',
+                phone: '07-735-8800, ext.2786',
+                intro: '正修電競系與您一起實現您的電競夢！本系教育目標為「使學生具備電競相關知識、基礎應用能力與實務專業技能，以培養電競設備服務、遊戲設計、資料分析與運營管理之專業人才」，並以業界接軌，達到學生畢業即就業之目標。',
+                features: [
+                    '電競設備研發：VR/AR開發工程師、網路架設工程師、電競商品開發工程師',
+                    '電競營運領域：電競選手、電競教練、電競賽事規劃師、賽事分析師',
+                    '遊戲設計開發：遊戲企劃師、遊戲開發工程師、行動APP開發工程師',
+                    '直播、轉播領域：主播賽評、實況主/小編、大數據分析師'
+                ],
+                careers: ['電競選手', '電競教練', '遊戲設計師', '賽事企劃', '實況主播', 'VR/AR工程師', '遊戲人物設計師', '虛擬網紅設計師'],
+                link: 'https://esports.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/estm.pdf'
+            },
+            ba: {
+                name: '企業管理系',
+                college: '健康暨管理學院 Department of Business Administration',
+                phone: '07-735-8800, ext.5103',
+                intro: '本系培養多元實用之專業管理人才，課程規劃強調理論與實務結合，加強創意、創新、創業等三創能力，從實作中活化教學，並透過對外競賽、專題製作及證照輔導等活動，展現多元實務成果，強化學生就業能力。',
+                features: [
+                    '多年來辦理就業學程、產學攜手計畫專班',
+                    '致力於赴業界校外實習以縮短學用落差',
+                    '持續推動國際交流，以增進外語能力、國際視野及跨國文化素養',
+                    '培育具國際觀、創新及專業之全方位管理人才'
+                ],
+                careers: ['行銷企劃', '行銷業務', '廣告公關', '電子商務', '金控業', '行政管理', '專案管理', '財務會計', '人資', '網路行銷'],
+                link: 'https://ba.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/ba.pdf'
+            },
+            im: {
+                name: '資訊管理系',
+                college: '健康暨管理學院 Department of Information Management',
+                phone: '07-735-8800, ext.5302',
+                intro: '本系以「智慧科技創新應用」與「數位轉型應用服務」為二大專業發展方向。課程強調資訊科技與商業管理的整合與創新應用。藉由創新多元且實務導向的教學方式，培育兼具資訊與管理專業素養、實作技能及創新思考之優質資管專業人才。',
+                features: [
+                    '課程教學融入創新教學，產業專家協同教學',
+                    '專題指導與職涯輔導，培養產業所需專業力與軟實力',
+                    '輔導學生取得資訊專業證照，推動實務作中學',
+                    '近年來，師生在國際發明展、AI機器人、創新創業、程式設計、資訊服務創新、網路行銷等競賽成績表現亮眼'
+                ],
+                careers: ['資訊服務', 'AI應用', '資料庫管理', '雲端網管', '資訊安全', '軟體開發', '數位行銷', 'App設計師', '數據分析師'],
+                link: 'https://im.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/mis.pdf'
+            },
+            finance: {
+                name: '金融管理系',
+                college: '健康暨管理學院 Department of Financial Management',
+                phone: '07-735-8800, ext.5202',
+                intro: '本系旨在培育理論與實務兼備之金融管理專業人才。課程發展著重在「財富管理」、「金融行銷」與「財務規劃」三大專業領域，課程設計朝向「專業化」、「務實化」與「資訊化」三大訓練。',
+                features: [
+                    '設有四間特色金融專業實習室',
+                    '提供相當優厚獎學金及助學金',
+                    '以塑造「理論為體、實務為用」之優質金融學習環境',
+                    '透過與企業進行「產學合作」、「實習合作」、「校外參訪」及「業師授課」等機制培育具專業實作能力之技術人才'
+                ],
+                careers: ['銀行從業人員', '證券從業人員', '保險從業人員', '投信投顧', '理財規劃人員', '金融商品行銷人員', '財務會計人員', '金融資訊人員'],
+                link: 'https://finance.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/fb.pdf'
+            },
+            childcare: {
+                name: '幼兒保育系',
+                college: '健康暨管理學院 Department of Early Childhood Care and Education',
+                phone: '07-735-8800, ext.6012',
+                intro: '因應政府建構友善托育及家庭社會福利政策，本系以培養具嬰幼兒教保學理與倫理涵養及專業助人社會工作人才為教育目標。目前開設「托育教學組」培育幼兒保育之教保專業人才，「家庭社工組」培育學生具備以家庭為中心的服務能力。',
+                features: [
+                    '辦理多項專業訓練與證照輔導班，如托育人員技術士證、專技高考社會工作師',
+                    '兒童及少年福利機構主管人員班',
+                    '持續增進學生教保社工專業能力',
+                    '畢業後可擔任幼兒園、托嬰中心及兒少福利機構主管'
+                ],
+                careers: ['公私立托嬰中心保母人員', '公私立與非營利幼兒園所教保員', '兒童課後照顧服務人員', '居家托育保母', '公私部門社工員(師)', '高普考試社會行政類科'],
+                link: 'https://cc.csu.edu.tw'
+            },
+            ltc: {
+                name: '長期照護與健康管理系',
+                college: '健康暨管理學院 Department of Long-Term Care and Health Management',
+                phone: '07-735-8800, ext.6360',
+                intro: '正修長照打造「青銀代間」共融、共學、共好，共創樂活社會！本系核心能力包括：長期照護知能、健康管理知能、雲端資訊應用、樂活生活策劃、跨域適性服務、問題分析解決、創新創業管理、團隊合作領導。',
+                features: [
+                    '對焦高齡社會職場需求，培育多元長照人才',
+                    '推動產學共育學習機制，培養學生就業能力',
+                    '導入智慧醫療資訊運用，強化智慧照護知能',
+                    '跨域專業教師團隊，確保長照教育教學品質'
+                ],
+                careers: ['醫療院所', '長照機構', '社區中心', '照顧技巧指導員', '照管中心專員', '居家服務督導員', '長照機構負責人', '健康管理', '健康促進管理師'],
+                link: 'https://lc.csu.edu.tw'
+            },
+            nursing: {
+                name: '護理系',
+                college: '健康暨管理學院 Department of Nursing',
+                phone: '07-735-8800, ext.6266',
+                intro: '本系以創新的「學者臨床家夥伴關係」模式辦學，深化學術理論與臨床實踐，與高雄長庚紀念醫院合作，並融入「業師教師夥伴模式」實習機制，在專業教師與資深臨床業師的共同指導下，培養新時代護理專才。',
+                features: [
+                    '透過臨床實境與跨領域多元學習，將資訊、科技、智能融入專業照護過程',
+                    '提供「偏鄉護理人才培育獎學金」，鼓勵並支持學生投入偏鄉醫療服務',
+                    '不僅僅是專業素養，更是擁有溫暖人心能力的護理專家',
+                    '選擇正修護理系，就是選擇一個專業與關懷並重的未來'
+                ],
+                careers: ['臨床護理師', '長照機構', '社區健康', '醫美產業', '健康管理', '學校護理師', '公共衛生護理師', '中醫護理師', '職業安全衛生護理師'],
+                link: 'https://nursing.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/nursing.pdf'
+            },
+            cosmetics: {
+                name: '化妝品與時尚彩妝系',
+                college: '生活創意學院 Department of Cosmetics and Fashion Styling',
+                phone: '07-735-8800, ext.3012',
+                intro: '選擇妝彩，學習精彩！因應國家產業發展與就業市場趨勢需求，採「化妝品」與「時尚彩妝造型」兩大專業領域教學，秉持人本關懷美德，擁有科技宏觀視野胸懷，培育學生成為化妝品技術發展與芳療產業、時尚造型設計與產業需求之人才。',
+                features: [
+                    '化妝品基礎知能與彩妝造型美學之涵養應用',
+                    '培育化妝品技術發展與芳療產業需求之人才',
+                    '培育時尚造型設計與產業需求之人才',
+                    '可成立個人工作室等休閒服務民生產業'
+                ],
+                careers: ['化妝品研發製造', '化妝品銷售人員', '應用保健諮詢', '時尚造型創意設計人員', '教育訓練人員', '美容美體SPA', '婚紗禮服公司', '新娘秘書', '髮型設計', '指甲彩繪師'],
+                link: 'https://cosmetics.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/cosmetic.pdf'
+            },
+            afl: {
+                name: '應用外語系',
+                college: '生活創意學院 Department of Applied Foreign Languages',
+                phone: '07-735-8800, ext.6202',
+                intro: '語言＋專業＝國際競爭力！外籍師資與線上教育資源，潛移默化中增進外語學習興趣。培養學生具備專業外語能力，並結合跨領域專業知識，成為具國際競爭力的外語專業人才。',
+                features: [
+                    '外籍師資與線上教育資源豐富',
+                    '潛移默化中增進外語學習興趣',
+                    '結合語言專業與產業實務',
+                    '培養國際視野與跨文化溝通能力'
+                ],
+                careers: ['國際業務', '翻譯人員', '航空服務', '外商公司', '國際導覽', '跨境電商', '外語教學', '觀光旅遊'],
+                link: 'https://afl.csu.edu.tw',
+                pdfLink: 'https://aflweb.csu.edu.tw/p/412-1115-1217.php?Lang=zh-tw'
+            },
+            leisure: {
+                name: '休閒與運動管理系',
+                college: '生活創意學院 Department of Leisure and Sports Management',
+                phone: '07-735-8800, ext.6102',
+                intro: '力與美展現，質與量改變，運動、健康、休閒！本系以培育休閒產業與運動產業經營管理之整體概念，又具備全方位（競技性、健身性與休閒性）能力之活動指導人才為目標。課程規劃強調：落實專業理論與實務操作並重。',
+                features: [
+                    '完善專業知能與多元模式學習',
+                    '兼具國際視野與人文科技創新',
+                    '深化永續經營與社會責任結合',
+                    '培育全方位活動指導人才'
+                ],
+                careers: ['休閒遊憩產業經營管理人員', '養生保健從業人員', '運動產業經營管理人員', '觀光遊憩產業', '旅館服務', '餐飲服務', '旅運服務', '體育(科)教師', '運動、健身教練'],
+                link: 'https://leisure.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/csulsm.pdf'
+            },
+            tourism: {
+                name: '觀光遊憩系',
+                college: '生活創意學院 Department of Tourism and Recreation',
+                phone: '07-735-8800, ext.6502',
+                intro: '生活玩創意，智慧加科技，正修觀光與您走讀台灣，玩遊世界！本系教學特色注重產業導向之實作教學，以培育觀光旅遊及旅館管理之中、高階管理人才為主軸。課程內涵重視第二外語及跨領域模組課程多元學習。',
+                features: [
+                    '教學內容強調實務及國內外實習課程',
+                    '注重創新專題及邏輯思辨能力',
+                    '爭取國內產學合作案、辦理就業學程職場體驗及校外異地學習',
+                    '設立專業證照測驗中心，促使系專業核心能力予以證照化'
+                ],
+                careers: ['風景特定區', '國家公園', '民宿', '休閒農場', '旅行社', '旅遊運輸或航空公司', '會展規劃或管理顧問公司', '飯店', '旅館', '領隊', '導遊', '解說服務'],
+                link: 'https://tour.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/tourism.pdf'
+            },
+            dmd: {
+                name: '數位多媒體設計系',
+                college: '生活創意學院 Department of Digital Multimedia Design',
+                phone: '07-735-8800, ext.5502',
+                intro: '新一代動畫遊戲人才培育基地！本系課程以影音動畫及互動媒體設計為核心，課程模組規劃為互動遊戲、動畫設計、影像特效三大專業領域，培育國家數位內容產業所需人才。因應媒體技術與人工智慧發展，增添「科技藝術展演」、「虛擬主播」及「人工智慧與設計應用」為特色課程。',
+                features: [
+                    '互動遊戲、動畫設計、影像特效三大專業領域',
+                    '開展設計新疆界，呼應跨領域創意人才培育',
+                    '開設「設計創意」與「智慧生活應用」學分學程',
+                    '培育時代所需之數位內容產業跨域基礎人才'
+                ],
+                careers: ['遊戲企劃', '遊戲程式設計師', '網站及多媒體程式開發人員', 'UI/UX設計師', '數位敘事編導', '行動遊戲程式設計師', '行動APP企劃師', 'AI應用設計師', '多媒體動畫設計師', '視覺藝術創作人員', '影視後製特效人員'],
+                link: 'https://dmd.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/media.pdf'
+            },
+            vcd: {
+                name: '視覺傳達設計系',
+                college: '生活創意學院 Department of Visual Communication Design',
+                phone: '07-735-8800, ext.6510',
+                intro: '創新視界、美學實踐 To infinity and beyond！本系課程發展以視覺傳達設計為主，並提供「品牌與溝通設計」、「智慧與數位媒體應用」、「產品工藝研發」及「藝術保存修復」領域的發展鏈結。系所結合本校特色中心「文物修護研究中心」專業修復團隊。',
+                features: [
+                    '鼓勵學生參加知名國內外競賽，包括德國紅點、莫斯科金蜂獎、ASPaC亞洲學生包裝設計競賽等',
+                    '教育部技專校院專題實務競賽創下全國視傳相關單一科系連續三年榮獲前三名的佳績',
+                    '培養美學涵養、專業創作工坊實務操作與進階數位影音應用',
+                    '結合行銷企劃概念，使設計創意轉化為具備產能之優質商品'
+                ],
+                careers: ['產品開發設計', '雜誌編輯設計部門', '廣告創意設計公司', '藝文展演單位', '自創品牌', '結合網路行銷成立個人設計工作室'],
+                link: 'https://vcd.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/vcd.pdf'
+            },
+            fbm: {
+                name: '餐飲管理系',
+                college: '生活創意學院 Department of Food and Beverage Management',
+                phone: '07-735-8800, ext.6162',
+                intro: '學而以致用，在學即就業！本系核心能力：培育具全面餐飲知能與精湛廚藝技術能力之優質人才、培育具餐飲相關產業服務與經營管理能力之優質人才、培育具餐飲產品研發創新與微型創業能力之優質人才。',
+                features: [
+                    '師資一流：專任教師學術技術兼具，業界師資實務經驗豐富',
+                    '課程多元：融合科技管理、人文史地、與創業創新，協助學生全方位發展',
+                    '設備最佳：嶄新設備，配合專業師資，資源領先群儕，提供最佳學習環境',
+                    '國際交流：國際專班、海外研習、國際競賽，拓展國際視野，強化競爭力'
+                ],
+                careers: ['中式、西式、烘焙等餐飲專業職務', '觀光旅館業', '休閒旅遊業', '餐飲服務業', '自行創業', '餐飲教育研究'],
+                link: 'https://fbm.csu.edu.tw',
+                pdfLink: 'https://recruit.csu.edu.tw/1111/file/fbm.pdf'
+            }
+        };
+
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1000);
+        });
+
+        // College Filter
+        document.querySelectorAll('.college-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.college-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const college = tab.dataset.college;
+                document.querySelectorAll('.dept-card').forEach(card => {
+                    if (college === 'all' || card.dataset.college === college) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeInUp 0.5s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal Functions
+        function openModal(deptKey) {
+            const dept = deptData[deptKey];
+            if (!dept) return;
+
+            document.getElementById('modalDeptName').textContent = dept.name;
+            document.getElementById('modalDeptCollege').textContent = dept.college;
+
+            let featuresHtml = dept.features.map(f => `<li>${f}</li>`).join('');
+            let careersHtml = dept.careers.map(c => `<span class="dept-tag">${c}</span>`).join('');
+
+            document.getElementById('modalBody').innerHTML = `
+                <div class="modal-section">
+                    <h4>📞 聯絡電話</h4>
+                    <p>${dept.phone}</p>
+                </div>
+                <div class="modal-section">
+                    <h4>📖 系所簡介</h4>
+                    <p>${dept.intro}</p>
+                </div>
+                <div class="modal-section">
+                    <h4>⭐ 系所特色</h4>
+                    <ul>${featuresHtml}</ul>
+                </div>
+                <div class="modal-section">
+                    <h4>🎯 未來出路</h4>
+                    <div class="dept-tags">${careersHtml}</div>
+                </div>
+                <div class="modal-cta">
+                    <a href="${dept.link}" target="_blank" class="btn-primary">🌐 前往系網</a>
+                    ${dept.pdfLink ? `<a href="${dept.pdfLink}" target="_blank" class="btn-primary" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);">📄 了解更多</a>` : ''}
+                    <a href="#contact" class="btn-secondary" onclick="closeModal()">📞 聯絡招生處</a>
+                </div>
+            `;
+
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // LINE QR Code Modal Functions
+        function openLineQR() {
+            document.getElementById('lineQRModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLineQR(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('lineQRModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.dept-card, .feature-card, .scholarship-card, .channel-card').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Keyboard navigation for modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // 媒體播放器控制
+        let isPlaying = false;
+        let gifSrc = '';
+        
+        // 初始化：停止GIF動畫（使用靜態圖作為初始狀態）
+        document.addEventListener('DOMContentLoaded', function() {
+            const gif = document.getElementById('invitationGif');
+            if (gif) {
+                gifSrc = gif.src;
+                // 初始顯示第一幀（通過暫時隱藏GIF）
+                gif.classList.add('paused');
+            }
+        });
+
+        function toggleMediaPlayer() {
+            const audio = document.getElementById('invitationAudio');
+            const overlay = document.getElementById('playerOverlay');
+            const playBtn = document.getElementById('playBtn');
+            const gif = document.getElementById('invitationGif');
+            const title = document.querySelector('.media-player-title');
+            
+            if (!audio) return;
+            
+            if (isPlaying) {
+                // 暫停
+                audio.pause();
+                overlay.classList.remove('playing');
+                playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+                gif.classList.add('paused');
+                title.innerHTML = '🎬 <span>正修科大邀請函：你的未來</span> — 已暫停，點擊繼續';
+                isPlaying = false;
+            } else {
+                // 播放
+                audio.play().then(() => {
+                    overlay.classList.add('playing');
+                    playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+                    gif.classList.remove('paused');
+                    // 重新載入GIF以從頭播放
+                    gif.src = '';
+                    gif.src = gifSrc;
+                    title.innerHTML = '🎬 <span>正修科大邀請函：你的未來</span> — 播放中...';
+                    isPlaying = true;
+                }).catch(err => {
+                    console.log('播放失敗:', err);
+                    title.innerHTML = '🎬 <span>正修科大邀請函：你的未來</span> — 請點擊播放';
+                });
+            }
+        }
+
+        // 音訊播放結束時重置
+        document.getElementById('invitationAudio')?.addEventListener('ended', function() {
+            const overlay = document.getElementById('playerOverlay');
+            const playBtn = document.getElementById('playBtn');
+            const gif = document.getElementById('invitationGif');
+            const title = document.querySelector('.media-player-title');
+            
+            overlay.classList.remove('playing');
+            playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+            gif.classList.add('paused');
+            title.innerHTML = '🎬 <span>正修科大邀請函：你的未來</span> — 播放完畢，點擊重播';
+            isPlaying = false;
+        });
+    </script>
+</body>
+</html>
